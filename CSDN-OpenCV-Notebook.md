@@ -34,10 +34,18 @@ cv2.IMREAD_UNCHANGED: 读入完整图像，包括alpha通道
 import numpy as np
 import cv2
 
-img = cv2.imread('45.jpg', 0) //以灰度图的形式读取
+img = cv2.imread('roadstar.jpg', 0) //以灰度图的形式读取
 cv2.imshow('image', img) //将读取到的img展示到名字叫image的窗口上
-
+k = cv2.waitKey(0) //如果time为0的话会一直等待你的键盘命令
+if k == 27: //ESC的ASCII码
+    cv2.destroyAllWindows() #wait for ESC key to exit
+elif k == ord('s'): //如果k为s的ASCII码的话
+    cv2.imwrite('roadstar_copy.jpg', img) //保存图片
+    cv2.destoryAllWindows() //保存图片，退出
 ```           
+如果用的是64位系统，需将k = cv2.waitKey(0)改为k = cv2.waitKey(0) & 0xFF，只取最低的八位          
+&运算是，如果对应的两个bit都是1，则那个bit结果为1，否则为0             
+0xFF最低的八位是1，如果原来是1，结果还是1；原来是0，结果还是0；高于8位额，0xFF都是0，所以无论是0还是1，结果都是0                                                
                 
 
     
